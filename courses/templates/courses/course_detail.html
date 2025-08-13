@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ course.title }} - Curriculum Builder{% endblock %}
+
+{% block content %}
+<!-- Course Header -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h1>{{ course.title }}</h1>
+                {% if course.description %}
+                    <p class="text-muted">{{ course.description }}</p>
+                {% endif %}
+                {% if course.created_at %}
+                    <small class="text-muted">
+                        <i class="bi bi-calendar"></i> Created: {{ course.created_at|date:"M d, Y" }}
+                    </small>
+                {% endif %}
+                {% if is_json_file %}
+                    <span class="badge bg-success ms-2">
+                        <i class="bi bi-file-earmark-json"></i> JSON File
+                    </span>
+                {% endif %}
+            </div>
+            <div>
+                <a href="{% url 'course_list' %}" class="btn btn-outline-secondary me-2">
+                    <i class="bi bi-arrow-left"></i> Back to Courses
+                </a>
+                {% if not is_json_file %}
+                    <a href="{% url 'course_settings' course.id %}" class="btn btn-outline-primary me-2">
+                        <i class="bi bi-gear"></i> Settings
+                    </a>
+                {% endif %}
+                                <a href="{% url 'export_to_openedx' course.id %}" class="btn btn-success">
+                    <i class="bi bi-download"></i> Export to Open edX
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Tabs -->
+<ul class="nav nav-tabs mb-4" id="courseTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tree-tab" data-bs-toggle="tab" data-bs-target="#tree" type="button" role="tab">
+            <i class="bi bi-diagram-3"></i> Hierarchical View
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="json-tab" data-bs-toggle="tab" data-bs-target="#json" type="button" role="tab">
+            <i class="bi bi-code-slash"></i> JSON Editor
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="ai-tab" data-bs-toggle="tab" data-bs-target="#ai" type="button" role="tab">
+            <i class="bi bi-robot"></i> AI Assistant
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="courseTabContent">
+    <!-- Hierarchical View Tab -->
+    <div class="tab-pane fade show active" id="tree" role="tabpanel">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-diagram-3"></i> Course Structure
+                        </h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-primary" id="expandAllBtn">
+                                <i class="bi bi-chevron-down"></i> Expand All
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" id="collapseAllBtn">
+                                <i class="bi bi-chevron-up"></i> Collapse All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        {% if curriculum_data %}
+                            <div class="curriculum-tree">
+                                {% include "courses/curriculum_tree.html" with node=curriculum_data %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="bi bi-exclamation-triangle text-warning" style="font-size: 3rem;"></i>
+                                <h5 class="mt-3">No curriculum data found</h5>
+                                <p class="text-muted">The curriculum file appears to be empty or corrupted.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JSON Editor Tab -->
+    <div class="tab-pane fade" id="json" role="tabpanel">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-code-slash"></i> JSON Editor
+                        </h5>
+                        <button class="btn btn-success btn-sm" id="saveJsonBtn">
+                            <i class="bi bi-check-circle"></i> Save Changes
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <textarea id="jsonEditor" class="form-control json-editor" rows="30" style="font-family: 'Courier New', monospace;">{{ curriculum_json }}</textarea>
+                        <div class="mt-2">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle"></i> Edit the JSON directly and click "Save Changes" to update the curriculum.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant Tab -->
+    <div class="tab-pane fade" id="ai" role="tabpanel">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-robot"></i> AI Assistant
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if ai_service_enabled %}
+                            <p class="text-muted mb-3">
+                                Use AI to modify and improve your curriculum. Describe what changes you want to make.
+                            </p>
+                            
+                            <form id="aiForm">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        {{ ai_form.prompt|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ ai_form.action|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">
+                                        <i class="bi bi-lightbulb"></i> Examples: "Add more practical examples", "Make it more beginner-friendly", "Add a section on advanced topics"
+                                    </small>
+                                    <button type="submit" class="btn btn-primary" id="aiSubmitBtn">
+                                        <i class="bi bi-magic"></i> Apply AI Changes
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <div class="loading mt-3" id="aiLoading">
+                                <div class="d-flex align-items-center">
+                                    <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                                    <span>AI is processing your request...</span>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning" role="alert">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <strong>AI Service Not Available</strong><br>
+                                The AI assistant is disabled because the AI service is not configured. 
+                                You can still view and manually edit the curriculum, but AI-powered modifications are not available.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Save JSON changes
+    $('#saveJsonBtn').click(function() {
+        const jsonData = $('#jsonEditor').val();
+        
+        try {
+            JSON.parse(jsonData); // Validate JSON
+        } catch (e) {
+            alert('Invalid JSON format. Please check your syntax.');
+            return;
+        }
+        
+        const url = "{% url 'save_curriculum_manual' course.id %}";
+        
+        $.ajax({
+            url: url,
+            method: 'POST',
+            data: JSON.stringify({
+                curriculum: JSON.parse(jsonData)
+            }),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+            },
+            success: function(response) {
+                alert('Curriculum saved successfully!');
+                location.reload();
+            },
+            error: function(xhr) {
+                alert('Error saving curriculum: ' + xhr.responseJSON?.error || 'Unknown error');
+            }
+        });
+    });
+    
+    // AI modifications
+    {% if ai_service_enabled %}
+    $('#aiForm').submit(function(e) {
+        e.preventDefault();
+        
+        const prompt = $('#id_prompt').val();
+        const action = $('#id_action').val();
+        
+        if (!prompt.trim()) {
+            alert('Please enter a prompt for the AI.');
+            return;
+        }
+        
+        $('#aiSubmitBtn').prop('disabled', true);
+        $('#aiLoading').addClass('show');
+        
+        const url = "{% url 'modify_curriculum_ai' course.id %}";
+        
+        $.ajax({
+            url: url,
+            method: 'POST',
+            data: JSON.stringify({
+                prompt: prompt,
+                action: action
+            }),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+            },
+            success: function(response) {
+                alert('Curriculum modified successfully!');
+                location.reload();
+            },
+            error: function(xhr) {
+                alert('Error modifying curriculum: ' + xhr.responseJSON?.error || 'Unknown error');
+            },
+            complete: function() {
+                $('#aiSubmitBtn').prop('disabled', false);
+                $('#aiLoading').removeClass('show');
+            }
+        });
+    });
+    {% endif %}
+    
+    // Expand All / Collapse All functionality
+    $('#expandAllBtn').click(function() {
+        $('.collapse').collapse('show');
+        $('.collapse-icon').css('transform', 'rotate(0deg)');
+        $('.content-preview').removeClass('d-none');
+        $('.content-full').addClass('d-none');
+    });
+    
+    $('#collapseAllBtn').click(function() {
+        $('.collapse').collapse('hide');
+        $('.collapse-icon').css('transform', 'rotate(-90deg)');
+        $('.content-preview').removeClass('d-none');
+        $('.content-full').addClass('d-none');
+    });
+});
+</script>
+{% endblock %} 

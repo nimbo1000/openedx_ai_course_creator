@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses - Curriculum Builder{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="bi bi-collection"></i> Course Library</h1>
+            {% if ai_service_enabled %}
+                <a href="{% url 'course_create' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create New Course
+                </a>
+            {% else %}
+                <button class="btn btn-secondary" disabled title="AI service not configured">
+                    <i class="bi bi-plus-circle"></i> Create New Course
+                </button>
+            {% endif %}
+        </div>
+        
+        {% if not ai_service_enabled %}
+        <div class="alert alert-warning" role="alert">
+            <i class="bi bi-exclamation-triangle"></i>
+            <strong>AI Service Not Configured</strong><br>
+            Course creation is disabled because the AI service is not configured. 
+            Please set the following environment variables:
+            <ul class="mb-0 mt-2">
+                <li><code>AI_API_KEY</code> - Your AI service API key</li>
+                <li><code>AI_BASE_URL</code> - AI service base URL (optional, defaults to OpenAI)</li>
+                <li><code>AI_MODEL</code> - AI model name (optional, defaults to gpt-3.5-turbo)</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Database Courses -->
+{% if courses %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h3 class="text-primary mb-3">
+            <i class="bi bi-database"></i> Managed Courses
+        </h3>
+    </div>
+    {% for course in courses %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 card-hover">
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                {% if course.description %}
+                    <p class="card-text text-muted">{{ course.description|truncatewords:20 }}</p>
+                {% endif %}
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                        <i class="bi bi-calendar"></i> {{ course.created_at|date:"M d, Y" }}
+                    </small>
+                    <div class="btn-group" role="group">
+                        <a href="{% url 'course_detail' course.pk %}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-eye"></i> View
+                        </a>
+                        <a href="{% url 'export_to_openedx' course.pk %}" class="btn btn-outline-success btn-sm">
+                            <i class="bi bi-download"></i> Export
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+
+<!-- Empty State -->
+{% if not courses and not json_files %}
+<div class="row">
+    <div class="col-12 text-center py-5">
+        <div class="mb-4">
+            <i class="bi bi-book" style="font-size: 4rem; color: #6c757d;"></i>
+        </div>
+        <h3 class="text-muted">No courses yet</h3>
+        <p class="text-muted">Get started by creating your first course curriculum.</p>
+        <a href="{% url 'course_create' %}" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> Create Your First Course
+        </a>
+    </div>
+</div>
+{% endif %}
+{% endblock %} 

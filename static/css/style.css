@@ -1,0 +1,333 @@
+/* Custom styles for Curriculum Builder */
+
+/* Additional custom styles can be added here */
+.curriculum-tree {
+    font-size: 0.9rem;
+}
+
+.curriculum-tree .topic-item {
+    border-left: 2px solid #e9ecef;
+    padding-left: 1rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.curriculum-tree .topic-item::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.curriculum-tree .topic-item:hover::before {
+    background-color: rgba(0, 123, 255, 0.3);
+}
+
+.curriculum-tree .topic-item:hover {
+    border-left-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+.curriculum-tree .topic-item[data-depth="0"] {
+    border-left-color: #007bff;
+    border-left-width: 3px;
+}
+
+.curriculum-tree .topic-item[data-depth="1"] {
+    border-left-color: #28a745;
+}
+
+.curriculum-tree .topic-item[data-depth="2"] {
+    border-left-color: #17a2b8;
+}
+
+.curriculum-tree .topic-item[data-depth="3"] {
+    border-left-color: #ffc107;
+}
+
+.curriculum-tree .subtopics {
+    margin-left: 1rem;
+    transition: all 0.3s ease;
+}
+
+.curriculum-tree .collapse-toggle {
+    color: #6c757d;
+    transition: transform 0.3s ease;
+}
+
+.curriculum-tree .collapse-toggle:hover {
+    color: #007bff;
+}
+
+.curriculum-tree .collapse-toggle.collapsed .collapse-icon {
+    transform: rotate(-90deg);
+}
+
+.curriculum-tree .collapse-icon {
+    transition: transform 0.3s ease;
+}
+
+.curriculum-tree .topic-title {
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.curriculum-tree .topic-title:hover {
+    color: #007bff;
+}
+
+.importance-badge {
+    font-size: 0.7rem;
+}
+
+.content-preview {
+    max-height: 100px;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 2rem; /* Add space for the button */
+}
+
+.content-preview p {
+    margin-bottom: 0.5rem; /* Ensure text doesn't overlap with button */
+    pointer-events: none; /* Prevent text from interfering with button clicks */
+}
+
+.content-preview::after {
+    content: '';
+    position: absolute;
+    bottom: 2rem; /* Move gradient up to leave space for button */
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(transparent, white);
+    pointer-events: none; /* Ensure gradient doesn't block clicks */
+}
+
+.content-full {
+    background-color: #f8f9fa;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 5; /* Ensure content is above other elements */
+}
+
+.content-section {
+    position: relative;
+    z-index: 1; /* Ensure proper stacking context */
+    margin-bottom: 1rem; /* Add space between content sections */
+}
+
+/* Ensure buttons have proper touch targets */
+.expand-content, .collapse-content {
+    min-height: 44px; /* Minimum touch target size */
+    min-width: 100px; /* Minimum width for better clickability */
+    user-select: none; /* Prevent text selection on click */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.content-body {
+    line-height: 1.6;
+    color: #495057;
+}
+
+/* Markdown Content Styles */
+.markdown-content {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    color: #333;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.markdown-content h1 {
+    font-size: 1.8rem;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 0.5rem;
+}
+
+.markdown-content h2 {
+    font-size: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 0.3rem;
+}
+
+.markdown-content h3 {
+    font-size: 1.3rem;
+}
+
+.markdown-content h4 {
+    font-size: 1.1rem;
+}
+
+.markdown-content p {
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+.markdown-content li {
+    margin-bottom: 0.5rem;
+}
+
+.markdown-content blockquote {
+    border-left: 4px solid #007bff;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #6c757d;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.25rem;
+}
+
+.markdown-content code {
+    background-color: #f8f9fa;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    color: #e83e8c;
+}
+
+.markdown-content pre {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.markdown-content pre code {
+    background-color: transparent;
+    padding: 0;
+    color: #333;
+}
+
+.markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.markdown-content th,
+.markdown-content td {
+    border: 1px solid #dee2e6;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.markdown-content th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.markdown-content tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.markdown-content strong {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.markdown-content em {
+    font-style: italic;
+    color: #6c757d;
+}
+
+.markdown-content a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.markdown-content a:hover {
+    text-decoration: underline;
+}
+
+.markdown-content hr {
+    border: none;
+    border-top: 1px solid #e9ecef;
+    margin: 2rem 0;
+}
+
+.markdown-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.375rem;
+    margin: 1rem 0;
+}
+
+.expand-content, .collapse-content {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    margin-top: 0.5rem;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    display: inline-block;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 10; /* Ensure button is above other elements */
+}
+
+.expand-content:hover, .collapse-content:hover {
+    color: #0056b3;
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.expand-content:active, .collapse-content:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.json-editor {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+.loading {
+    display: none;
+}
+
+.loading.show {
+    display: block;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+} 

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Export to Open edX - {{ course.title|default:title|default:"Course" }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">
+                        <i class="bi bi-download"></i>
+                        Export to Open edX
+                    </h2>
+                </div>
+                <div class="card-body">
+                    {% if course %}
+                        <p class="text-muted mb-4">
+                            Exporting course: <strong>{{ course.title }}</strong>
+                        </p>
+                    {% elif title %}
+                        <p class="text-muted mb-4">
+                            Exporting course: <strong>{{ title }}</strong>
+                        </p>
+                    {% else %}
+                        <p class="text-muted mb-4">
+                            Exporting course: <strong>Course</strong>
+                        </p>
+                    {% endif %}
+                    
+                    <div class="alert alert-info">
+                        <h5><i class="bi bi-info-circle"></i> Open edX Course Configuration</h5>
+                        <p class="mb-0">
+                            Configure your course for Open edX import. The course ID will be generated as:
+                            <code>course-v1:{{ form.organization.value|default:"ORG" }}+{{ form.course_number.value|default:"COURSE" }}+{{ form.run.value|default:"RUN" }}</code>
+                        </p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.organization|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.course_number|as_crispy_field }}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.run|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.course_title|as_crispy_field }}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12">
+                                {{ form.course_description|as_crispy_field }}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            {% if course %}
+                                <a href="{% url 'course_detail' course.pk %}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to Course
+                                </a>
+                            {% elif title %}
+                                <a href="{% url 'course_list' %}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to Courses
+                                </a>
+                            {% else %}
+                                <a href="{% url 'course_list' %}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to Courses
+                                </a>
+                            {% endif %}
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-download"></i> Export Course
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-question-circle"></i> Export Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6>Field Descriptions:</h6>
+                    <ul class="mb-3">
+                        <li><strong>Organization:</strong> Your institution or company identifier (e.g., MyUniversity, MyCompany)</li>
+                        <li><strong>Course Number:</strong> The course code or identifier (e.g., CS101, MATH101, INTRO101)</li>
+                        <li><strong>Run:</strong> The course term or session (e.g., Fall2025, Spring2026, 2025)</li>
+                        <li><strong>Course Title:</strong> The display name that will appear in Open edX</li>
+                        <li><strong>Course Description:</strong> Optional description for the course</li>
+                    </ul>
+                    
+                    <h6>Example Course ID:</h6>
+                    <p class="mb-0">
+                        <code>course-v1:MyUniversity+CS101+Fall2025</code>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

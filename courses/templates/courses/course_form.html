@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Create Course - Curriculum Builder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="bi bi-plus-circle"></i> Create New Course
+                </h2>
+            </div>
+            <div class="card-body">
+                <form method="post" id="courseForm">
+                    {% csrf_token %}
+                    
+                    <!-- Basic Course Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-info-circle text-primary"></i> Basic Information
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.title|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.description|as_crispy_field }}
+                        </div>
+                        <div class="col-12">
+                            {{ form.topic_description|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- AI Generation Settings -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-robot text-success"></i> AI Generation Settings
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.max_depth|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.importance_threshold|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Course Organization -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-building text-warning"></i> Course Organization
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.organization|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.course_run|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.language|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.course_image|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Course Dates -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-calendar-alt text-info"></i> Course Dates
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.start_date|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.end_date|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Course Structure -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-layer-group text-secondary"></i> Course Structure
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.duration_weeks|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.weekly_effort|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.self_paced|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Grading Policy -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-chart-line text-danger"></i> Grading Policy
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.pass_grade|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.fail_grade|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Course Features -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-toggle-on text-primary"></i> Course Features
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.certificate_enabled|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.discussion_enabled|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced Modules -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-puzzle-piece text-warning"></i> Advanced Modules
+                            </h4>
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i>
+                                <strong>Note:</strong> Enter as a JSON array. Example: <code>["lti", "library_content", "poll", "survey"]</code>
+                            </div>
+                            {{ form.advanced_modules|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Course Benefits -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-star text-warning"></i> Course Benefits
+                            </h4>
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i>
+                                <strong>Note:</strong> Enter as a JSON array. Example: <code>["Understand key concepts", "Develop practical skills"]</code>
+                            </div>
+                            {{ form.course_benefits|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <!-- Target Audience -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-people text-success"></i> Target Audience
+                            </h4>
+                            {{ form.target_audience|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Note:</strong> Course generation may take a few minutes as the AI creates comprehensive curriculum content.
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'course_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="bi bi-magic"></i> Generate Course
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Generating Course Curriculum</h5>
+                <p class="text-muted">This may take a few minutes. Please don't close this window.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#courseForm').on('submit', function() {
+        $('#submitBtn').prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Generating...');
+        $('#loadingModal').modal('show');
+    });
+});
+</script>
+{% endblock %} 
